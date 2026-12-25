@@ -7,7 +7,11 @@ SECRET_KEY = 'django-insecure-9)qo^h*t)&)*(9hh*84-33n*_l3_3-9#4)37*a%jlvn(doasjk
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = [
+    'factoryiq-manufacturing-excellence.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
