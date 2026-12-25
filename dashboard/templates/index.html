@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexgile FactoryIQ | Manufacturing Excellence</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #f4f6fa;
+    color: #17243b;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    background: #101c32;
+    color: white;
+    padding: 25px 17px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 38px;
+}
+
+.logo span {
+    color: #4da5ff;
+}
+
+.menu-title {
+    font-size: 10px;
+    color: #8090aa;
+    letter-spacing: 2px;
+    margin: 20px 10px 10px;
+}
+
+.nav {
+    display: block;
+    padding: 13px 12px;
+    margin: 5px 0;
+    text-decoration: none;
+    color: #b9c5d8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.nav:hover, .nav.active {
+    background: #263b5c;
+    color: white;
+}
+
+main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.sub {
+    color: #8490a2;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.user {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 21px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #17243b08;
+}
+
+.card small {
+    color: #8290a2;
+    font-size: 12px;
+}
+
+.num {
+    font-size: 29px;
+    font-weight: 750;
+    margin: 15px 0 8px;
+}
+
+.green { color: #159a68; }
+.blue { color: #287be5; }
+.orange { color: #d58a22; }
+.red { color: #db5151; }
+
+.panel {
+    margin-top: 22px;
+}
+
+.panel h3 {
+    margin: 0 0 15px;
+    font-size: 17px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    text-align: left;
+    padding: 15px 10px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+}
+
+th {
+    color: #8290a2;
+    font-size: 11px;
+}
+
+.status {
+    background: #e6f7ed;
+    color: #159a68;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.warning {
+    background: #fff2dd;
+    color: #bd7b20;
+}
+
+.bar {
+    height: 7px;
+    background: #e9edf3;
+    border-radius: 10px;
+    min-width: 75px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #3286e8;
+    border-radius: 10px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+}
+
+button {
+    border: 0;
+    background: #287be5;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #155fc0;
+}
+
+@media(max-width: 1050px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .nav {
+        display: inline-block;
+    }
+
+    main {
+        margin: 0;
+        padding: 15px;
+    }
+
+    .cards, .grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .panel {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Factory<span>IQ</span></div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <a class="nav active" href="#overview">▦ Overview</a>
+    <a class="nav" href="#programs">▣ Programs</a>
+    <a class="nav" href="#production">⚙ Production</a>
+    <a class="nav" href="#quality">✓ Quality & Compliance</a>
+    <a class="nav" href="#supply">▤ Supply Chain</a>
+    <a class="nav" href="#service">↻ After-Sales</a>
+
+    <div class="menu-title">MANAGEMENT</div>
+
+    <a class="nav" href="#documents">▧ Documents</a>
+    <a class="nav" href="#analytics">◫ Analytics</a>
+    <a class="nav" href="#settings">⚙ Settings</a>
+</aside>
+
+<main id="overview">
+
+<header>
+    <div>
+        <h1>Manufacturing Overview</h1>
+        <div class="sub">
+            Nexgile FactoryIQ / Enterprise Operations / Dashboard
+        </div>
+    </div>
+
+    <div class="user">
+        ● System Operational &nbsp; | &nbsp; Administrator
+    </div>
+</header>
+
+<section class="cards">
+
+    <div class="card">
+        <small>Active Programs</small>
+        <div class="num">24</div>
+        <span class="green">↑ 12% this month</span>
+    </div>
+
+    <div class="card">
+        <small>On-Time Delivery</small>
+        <div class="num">96.8%</div>
+        <span class="green">↑ 2.4%</span>
+    </div>
+
+    <div class="card">
+        <small>Production Output</small>
+        <div class="num">18,420</div>
+        <span class="blue">Units this month</span>
+    </div>
+
+    <div class="card">
+        <small>First Pass Yield</small>
+        <div class="num">98.2%</div>
+        <span class="green">↑ 1.2%</span>
+    </div>
+
+</section>
+
+<section class="cards" style="margin-top:17px">
+
+    <div class="card">
+        <small>Open Quality Issues</small>
+        <div class="num orange">12</div>
+        <small>Requires attention</small>
+    </div>
+
+    <div class="card">
+        <small>Inventory Availability</small>
+        <div class="num">94.5%</div>
+        <small class="green">Healthy stock</small>
+    </div>
+
+    <div class="card">
+        <small>Active Shipments</small>
+        <div class="num">38</div>
+        <small>Across facilities</small>
+    </div>
+
+    <div class="card">
+        <small>Open RMA Cases</small>
+        <div class="num red">07</div>
+        <small>Service operations</small>
+    </div>
+
+</section>
+
+<section class="panel" id="programs">
+
+    <h3>Program Portfolio</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>PROGRAM</th>
+                <th>OWNER</th>
+                <th>PROGRESS</th>
+                <th>HEALTH</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Project Alpha</td>
+                <td>Engineering</td>
+                <td>
+                    <div class="bar"><span style="width:85%"></span></div>
+                    85%
+                </td>
+                <td><span class="status">On Track</span></td>
+            </tr>
+
+            <tr>
+                <td>Project Nova</td>
+                <td>Production</td>
+                <td>
+                    <div class="bar"><span style="width:62%"></span></div>
+                    62%
+                </td>
+                <td><span class="status warning">At Risk</span></td>
+            </tr>
+
+            <tr>
+                <td>Project Orion</td>
+                <td>Operations</td>
+                <td>
+                    <div class="bar"><span style="width:43%"></span></div>
+                    43%
+                </td>
+                <td><span class="status">On Track</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+
+<div class="grid2">
+
+    <section class="panel" id="production">
+        <h3>Production Monitoring</h3>
+        <div class="metric"><span>Facility A</span><b>8,420 units</b></div>
+        <div class="metric"><span>Facility B</span><b>6,100 units</b></div>
+        <div class="metric"><span>Facility C</span><b>3,900 units</b></div>
+    </section>
+
+    <section class="panel" id="quality">
+        <h3>Quality & Compliance</h3>
+        <div class="metric"><span>Open NCR</span><b class="orange">12</b></div>
+        <div class="metric"><span>CAPA In Progress</span><b>8</b></div>
+        <div class="metric"><span>Audits Scheduled</span><b>3</b></div>
+    </section>
+
+</div>
+
+<section class="panel" id="supply">
+    <h3>Supply Chain</h3>
+    <div class="metric"><span>Active shipments</span><b>38</b></div>
+    <div class="metric"><span>Purchase orders</span><b>14</b></div>
+    <div class="metric"><span>Inventory availability</span><b>94.5%</b></div>
+</section>
+
+<section class="panel" id="service">
+    <h3>After-Sales Service</h3>
+    <p>7 open RMA cases · 4 repairs in progress · Warranty claims tracking</p>
+</section>
+
+<section class="panel" id="documents">
+    <h3>Documents & Engineering</h3>
+    <p>BOM · ECO/ECR · Technical documents · Revision history · Compliance evidence</p>
+</section>
+
+<section class="panel" id="analytics">
+    <h3>Analytics & Reports</h3>
+    <p>Delivery performance · Production efficiency · Quality trends · Capacity utilization</p>
+</section>
+
+<section class="panel" id="settings">
+    <h3>Administration</h3>
+    <p>Users · Roles · Customer accounts · Sites and facilities</p>
+</section>
+
+</main>
+
+</body>
+</html>

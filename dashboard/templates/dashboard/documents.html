@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FactoryIQ | Documents & Engineering</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#172554;color:white;padding:22px 30px}
+header h2{margin:0 0 6px}
+header p{margin:0;color:#cbd5e1}
+nav{background:white;padding:16px 30px;border-bottom:1px solid #e2e8f0}
+nav a{color:#334155;text-decoration:none;margin-right:18px;font-weight:bold}
+main{padding:28px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{margin-bottom:8px}
+.muted{color:#64748b}
+button{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:25px 0}
+.card,.panel{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:20px}
+.card h2{font-size:28px;margin:12px 0 5px}
+.section-title{margin:28px 0 14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #e2e8f0}
+th{color:#64748b;font-size:12px}
+.status{background:#dcfce7;color:#166534;padding:5px 9px;border-radius:20px;font-size:12px}
+.warning{background:#fef3c7;color:#92400e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.doc-icon{font-size:25px}
+@media(max-width:600px){main{padding:16px}nav{line-height:2.2}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>FactoryIQ</h2>
+<p>Enterprise Operations / Documents & Engineering</p>
+</header>
+
+<nav>
+<a href="/">Overview</a>
+<a href="/programs/">Programs</a>
+<a href="/production/">Production</a>
+<a href="/quality/">Quality</a>
+<a href="/supply-chain/">Supply Chain</a>
+<a href="/after-sales/">After-Sales</a>
+<a href="/documents/">Documents</a>
+</nav>
+
+<main>
+<div class="heading">
+<div>
+<h1>Documents & Engineering</h1>
+<p class="muted">Manage technical documentation, BOMs, engineering changes and revision history.</p>
+</div>
+<button onclick="alert('Document upload workflow is ready for integration.')">+ Upload Document</button>
+</div>
+
+<div class="cards">
+<div class="card">
+<p class="muted">Total Documents</p>
+<h2>248</h2>
+<p>Across all programs</p>
+</div>
+<div class="card">
+<p class="muted">Active BOMs</p>
+<h2>36</h2>
+<p>Approved bill of materials</p>
+</div>
+<div class="card">
+<p class="muted">Pending ECOs</p>
+<h2>08</h2>
+<p>Awaiting approval</p>
+</div>
+<div class="card">
+<p class="muted">Document Reviews</p>
+<h2>12</h2>
+<p>Require attention</p>
+</div>
+</div>
+
+<h2 class="section-title">Bill of Materials (BOM)</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>BOM NUMBER</th>
+<th>PRODUCT</th>
+<th>REVISION</th>
+<th>COMPONENTS</th>
+<th>OWNER</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOM-1001</td>
+<td>Control System</td>
+<td>Rev C</td>
+<td>42</td>
+<td>Engineering</td>
+<td><span class="status">Approved</span></td>
+</tr>
+<tr>
+<td>BOM-1002</td>
+<td>Power Assembly</td>
+<td>Rev B</td>
+<td>28</td>
+<td>Production</td>
+<td><span class="status">Approved</span></td>
+</tr>
+<tr>
+<td>BOM-1003</td>
+<td>Sensor Module</td>
+<td>Rev A</td>
+<td>16</td>
+<td>Engineering</td>
+<td><span class="status warning">Under Review</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">Engineering Change Orders (ECO)</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>ECO NUMBER</th>
+<th>DESCRIPTION</th>
+<th>PROGRAM</th>
+<th>REQUESTED BY</th>
+<th>DATE</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ECO-201</td>
+<td>Control Board Design Update</td>
+<td>Project Alpha</td>
+<td>Engineering</td>
+<td>15 Dec 2026</td>
+<td><span class="status warning">Pending Approval</span></td>
+</tr>
+<tr>
+<td>ECO-202</td>
+<td>Power Assembly Improvement</td>
+<td>Project Nova</td>
+<td>Production</td>
+<td>16 Dec 2026</td>
+<td><span class="status">Approved</span></td>
+</tr>
+<tr>
+<td>ECO-203</td>
+<td>Sensor Component Replacement</td>
+<td>Project Orion</td>
+<td>Quality</td>
+<td>17 Dec 2026</td>
+<td><span class="status warning">In Review</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">Engineering Change Requests (ECR)</h2>
+<div class="grid">
+<div class="panel">
+<h3>ECR-301</h3>
+<p>Improve product assembly efficiency.</p>
+<p class="muted">Requested by: Engineering Team</p>
+<span class="status warning">Under Evaluation</span>
+</div>
+<div class="panel">
+<h3>ECR-302</h3>
+<p>Replace obsolete electronic components.</p>
+<p class="muted">Requested by: Procurement Team</p>
+<span class="status">Accepted</span>
+</div>
+<div class="panel">
+<h3>ECR-303</h3>
+<p>Improve inspection documentation.</p>
+<p class="muted">Requested by: Quality Team</p>
+<span class="status warning">Pending Review</span>
+</div>
+</div>
+
+<h2 class="section-title">Technical Documents</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>DOCUMENT</th>
+<th>DOCUMENT TYPE</th>
+<th>PROGRAM</th>
+<th>REVISION</th>
+<th>LAST UPDATED</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control System Specification</td>
+<td>Specification</td>
+<td>Project Alpha</td>
+<td>Rev C</td>
+<td>17 Dec 2026</td>
+<td><span class="status">Approved</span></td>
+</tr>
+<tr>
+<td>Assembly Process Drawing</td>
+<td>Engineering Drawing</td>
+<td>Project Nova</td>
+<td>Rev B</td>
+<td>16 Dec 2026</td>
+<td><span class="status">Released</span></td>
+</tr>
+<tr>
+<td>Product Test Procedure</td>
+<td>Test Document</td>
+<td>Project Orion</td>
+<td>Rev A</td>
+<td>15 Dec 2026</td>
+<td><span class="status warning">In Review</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">Revision History</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>DOCUMENT ID</th>
+<th>PREVIOUS REVISION</th>
+<th>NEW REVISION</th>
+<th>CHANGED BY</th>
+<th>CHANGE DATE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOC-101</td>
+<td>Rev B</td>
+<td>Rev C</td>
+<td>John Smith</td>
+<td>17 Dec 2026</td>
+</tr>
+<tr>
+<td>DOC-102</td>
+<td>Rev A</td>
+<td>Rev B</td>
+<td>Sarah Johnson</td>
+<td>16 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">Compliance Evidence</h2>
+<div class="grid">
+<div class="panel">
+<h3>ISO 9001 Certificate</h3>
+<p class="muted">Quality Management System</p>
+<span class="status">Verified</span>
+</div>
+<div class="panel">
+<h3>IATF 16949 Evidence</h3>
+<p class="muted">Automotive Quality Compliance</p>
+<span class="status">Verified</span>
+</div>
+<div class="panel">
+<h3>AS9100 Documentation</h3>
+<p class="muted">Aerospace Quality Evidence</p>
+<span class="status warning">Review Required</span>
+</div>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactoryIQ | Analytics & Reports</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 245px;
+            background: #10243e;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+        .brand { font-size: 25px; font-weight: bold; margin-bottom: 8px; }
+        .subtitle { font-size: 11px; color: #a8bad0; margin-bottom: 35px; }
+        .nav-title {
+            font-size: 11px;
+            color: #8298b5;
+            margin: 24px 10px 12px;
+            letter-spacing: 1px;
+        }
+        .sidebar a {
+            display: block;
+            color: #c5d2e2;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #24466b;
+            color: white;
+        }
+        .main { flex: 1; min-width: 0; }
+        .topbar {
+            background: white;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5eaf1;
+        }
+        .topbar small { color: #718096; }
+        .user { font-size: 13px; font-weight: bold; }
+        .content { padding: 30px 32px; }
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        h1 { font-size: 27px; margin-bottom: 8px; }
+        .description { color: #718096; font-size: 14px; }
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+        select {
+            background: white;
+            border: 1px solid #dce3ed;
+            padding: 11px 14px;
+            border-radius: 7px;
+            color: #334155;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .card {
+            background: white;
+            padding: 21px;
+            border: 1px solid #e8edf3;
+            border-radius: 11px;
+            box-shadow: 0 2px 7px rgba(15, 23, 42, .03);
+        }
+        .card-label { color: #718096; font-size: 13px; }
+        .number { font-size: 28px; font-weight: bold; margin: 13px 0 8px; }
+        .trend { color: #15966b; font-size: 12px; }
+        .panels {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+        .panel {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 11px;
+            padding: 22px;
+            min-width: 0;
+        }
+        h2 { font-size: 17px; margin-bottom: 20px; }
+        .chart {
+            height: 220px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 15px;
+            padding: 15px 10px 0;
+            border-bottom: 1px solid #dce3ed;
+            background: repeating-linear-gradient(
+                to bottom, transparent 0, transparent 53px, #edf1f6 54px
+            );
+        }
+        .bar-group {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+        .bar {
+            width: 65%;
+            max-width: 45px;
+            background: #3b82f6;
+            border-radius: 5px 5px 0 0;
+        }
+        .bar-label { color: #718096; font-size: 11px; }
+        .metric { margin: 18px 0; }
+        .metric-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+        .track {
+            height: 9px;
+            background: #edf1f6;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .fill { height: 100%; background: #16a37a; border-radius: 20px; }
+        .fill.blue { background: #3b82f6; }
+        .fill.orange { background: #f59e0b; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf1f6;
+            font-size: 13px;
+        }
+        th {
+            color: #718096;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+        .footer {
+            padding: 20px 32px;
+            color: #8793a4;
+            font-size: 12px;
+        }
+        @media(max-width: 1000px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .panels { grid-template-columns: 1fr; }
+        }
+        @media(max-width: 650px) {
+            .layout { display: block; }
+            .sidebar { width: 100%; }
+            .content { padding: 20px 15px; }
+            .topbar { padding: 16px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">FactoryIQ</div>
+        <div class="subtitle">ENTERPRISE OPERATIONS</div>
+
+        <div class="nav-title">WORKSPACE</div>
+        <a href="/">▦ Overview</a>
+        <a href="/programs/">▣ Programs</a>
+        <a href="/production/">⚙ Production</a>
+        <a href="/quality/">✓ Quality & Compliance</a>
+        <a href="/supply-chain/">▤ Supply Chain</a>
+        <a href="/after-sales/">◉ After-Sales</a>
+        <a href="/documents/">▧ Documents & Engineering</a>
+        <a href="/analytics/" class="active">▥ Analytics & Reports</a>
+
+        <div class="nav-title">SYSTEM</div>
+        <a href="/admin/">⚙ Administration</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <strong>Analytics & Reports</strong><br>
+                <small>Enterprise Operations / Business Intelligence</small>
+            </div>
+            <div class="user">● System Operational &nbsp; | &nbsp; Administrator</div>
+        </header>
+
+        <section class="content">
+            <div class="heading">
+                <div>
+                    <h1>Analytics & Reports</h1>
+                    <p class="description">
+                        Monitor business performance, operational efficiency and manufacturing KPIs.
+                    </p>
+                </div>
+                <button onclick="window.print()">↓ Export Report</button>
+            </div>
+
+            <div class="filters">
+                <select>
+                    <option>All Programs</option>
+                    <option>Project Alpha</option>
+                    <option>Project Nova</option>
+                    <option>Project Orion</option>
+                </select>
+                <select>
+                    <option>Last 30 Days</option>
+                    <option>Last 7 Days</option>
+                    <option>Last 90 Days</option>
+                    <option>This Year</option>
+                </select>
+                <select>
+                    <option>All Facilities</option>
+                    <option>Facility A</option>
+                    <option>Facility B</option>
+                    <option>Facility C</option>
+                </select>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-label">Overall OEE</div>
+                    <div class="number">87.6%</div>
+                    <div class="trend">↑ 3.2% vs last month</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Production Efficiency</div>
+                    <div class="number">94.2%</div>
+                    <div class="trend">↑ 2.8% vs last month</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Quality Performance</div>
+                    <div class="number">98.2%</div>
+                    <div class="trend">↑ 1.2% vs last month</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">On-Time Delivery</div>
+                    <div class="number">96.8%</div>
+                    <div class="trend">↑ 2.4% vs last month</div>
+                </div>
+            </div>
+
+            <div class="panels">
+                <div class="panel">
+                    <h2>Monthly Production Output</h2>
+                    <div class="chart">
+                        <div class="bar-group">
+                            <div class="bar" style="height:48%"></div>
+                            <span class="bar-label">Jul</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar" style="height:60%"></div>
+                            <span class="bar-label">Aug</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar" style="height:54%"></div>
+                            <span class="bar-label">Sep</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar" style="height:72%"></div>
+                            <span class="bar-label">Oct</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar" style="height:83%"></div>
+                            <span class="bar-label">Nov</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar" style="height:95%"></div>
+                            <span class="bar-label">Dec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Operational Performance</h2>
+
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Production Efficiency</span><strong>94.2%</strong>
+                        </div>
+                        <div class="track"><div class="fill blue" style="width:94.2%"></div></div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>First Pass Yield</span><strong>98.2%</strong>
+                        </div>
+                        <div class="track"><div class="fill" style="width:98.2%"></div></div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Inventory Availability</span><strong>94.5%</strong>
+                        </div>
+                        <div class="track"><div class="fill blue" style="width:94.5%"></div></div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Capacity Utilization</span><strong>86.0%</strong>
+                        </div>
+                        <div class="track"><div class="fill orange" style="width:86%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-bottom:22px">
+                <h2>Program Performance Summary</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PROGRAM</th>
+                                <th>PRODUCTION OUTPUT</th>
+                                <th>QUALITY</th>
+                                <th>DELIVERY</th>
+                                <th>OVERALL STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Project Alpha</td>
+                                <td>6,240 Units</td>
+                                <td>98.5%</td>
+                                <td>97.2%</td>
+                                <td><span class="status">On Track</span></td>
+                            </tr>
+                            <tr>
+                                <td>Project Nova</td>
+                                <td>5,180 Units</td>
+                                <td>97.8%</td>
+                                <td>95.6%</td>
+                                <td><span class="status">On Track</span></td>
+                            </tr>
+                            <tr>
+                                <td>Project Orion</td>
+                                <td>7,000 Units</td>
+                                <td>98.3%</td>
+                                <td>96.4%</td>
+                                <td><span class="status">On Track</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panels">
+                <div class="panel">
+                    <h2>Quality & Compliance Insights</h2>
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>NCR Resolution Rate</span><strong>91%</strong>
+                        </div>
+                        <div class="track"><div class="fill" style="width:91%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>CAPA Closure Rate</span><strong>88%</strong>
+                        </div>
+                        <div class="track"><div class="fill blue" style="width:88%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Audit Compliance</span><strong>96%</strong>
+                        </div>
+                        <div class="track"><div class="fill" style="width:96%"></div></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Supply Chain Insights</h2>
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Supplier On-Time Delivery</span><strong>95%</strong>
+                        </div>
+                        <div class="track"><div class="fill blue" style="width:95%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Inventory Accuracy</span><strong>97%</strong>
+                        </div>
+                        <div class="track"><div class="fill" style="width:97%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-head">
+                            <span>Order Fulfillment</span><strong>92%</strong>
+                        </div>
+                        <div class="track"><div class="fill orange" style="width:92%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Available Reports</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REPORT NAME</th>
+                                <th>CATEGORY</th>
+                                <th>GENERATED DATE</th>
+                                <th>OWNER</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monthly Production Performance</td>
+                                <td>Production</td>
+                                <td>18 Dec 2026</td>
+                                <td>Operations Team</td>
+                                <td><span class="status">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>Quality Compliance Summary</td>
+                                <td>Quality</td>
+                                <td>17 Dec 2026</td>
+                                <td>Quality Team</td>
+                                <td><span class="status">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>Supplier Performance Report</td>
+                                <td>Supply Chain</td>
+                                <td>16 Dec 2026</td>
+                                <td>Procurement Team</td>
+                                <td><span class="status">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            FactoryIQ Enterprise Operations Platform · Analytics & Reports
+        </footer>
+    </main>
+</div>
+</body>
+</html>

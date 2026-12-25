@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FactoryIQ | After-Sales</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#172554;color:white;padding:22px 30px}
+header h2{margin:0 0 6px}
+header p{margin:0;color:#cbd5e1}
+nav{background:white;padding:16px 30px;border-bottom:1px solid #e2e8f0}
+nav a{color:#334155;text-decoration:none;margin-right:20px;font-weight:bold}
+main{padding:28px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{margin-bottom:8px}
+.muted{color:#64748b}
+button{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:25px 0}
+.card,.panel{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:20px}
+.card h2{font-size:28px;margin:12px 0 5px}
+.section-title{margin:28px 0 14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #e2e8f0}
+th{color:#64748b;font-size:12px}
+.status{background:#dcfce7;color:#166534;padding:5px 9px;border-radius:20px;font-size:12px}
+.warning{background:#fef3c7;color:#92400e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+@media(max-width:600px){main{padding:16px}nav{line-height:2.2}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>FactoryIQ</h2>
+<p>Enterprise Operations / After-Sales Management</p>
+</header>
+
+<nav>
+<a href="/">Overview</a>
+<a href="/programs/">Programs</a>
+<a href="/production/">Production</a>
+<a href="/quality/">Quality</a>
+<a href="/supply-chain/">Supply Chain</a>
+<a href="/after-sales/">After-Sales</a>
+</nav>
+
+<main>
+<div class="heading">
+<div>
+<h1>After-Sales Management</h1>
+<p class="muted">Manage customer service, product returns, repairs, warranties and spare parts.</p>
+</div>
+<button onclick="alert('New service request workflow is ready for integration.')">+ Create Service Request</button>
+</div>
+
+<div class="cards">
+<div class="card">
+<p class="muted">Open RMA Cases</p>
+<h2>07</h2>
+<p>Requires attention</p>
+</div>
+<div class="card">
+<p class="muted">Active Repairs</p>
+<h2>18</h2>
+<p>12 in progress</p>
+</div>
+<div class="card">
+<p class="muted">Warranty Claims</p>
+<h2>24</h2>
+<p>5 awaiting review</p>
+</div>
+<div class="card">
+<p class="muted">Service Resolution</p>
+<h2>96.2%</h2>
+<p>↑ 3.4% this month</p>
+</div>
+</div>
+
+<h2 class="section-title">Return Material Authorization (RMA)</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>RMA NUMBER</th>
+<th>CUSTOMER</th>
+<th>PRODUCT</th>
+<th>RECEIVED DATE</th>
+<th>ISSUE</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RMA-1001</td>
+<td>ABC Manufacturing</td>
+<td>Control Module</td>
+<td>12 Dec 2026</td>
+<td>Functional Failure</td>
+<td><span class="status warning">Under Review</span></td>
+</tr>
+<tr>
+<td>RMA-1002</td>
+<td>Global Industries</td>
+<td>Power Unit</td>
+<td>14 Dec 2026</td>
+<td>Overheating</td>
+<td><span class="status">Approved</span></td>
+</tr>
+<tr>
+<td>RMA-1003</td>
+<td>Precision Systems</td>
+<td>Sensor Assembly</td>
+<td>16 Dec 2026</td>
+<td>Calibration Issue</td>
+<td><span class="status warning">In Progress</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">Repair & Service Requests</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>CASE ID</th>
+<th>CUSTOMER</th>
+<th>SERVICE TYPE</th>
+<th>ASSIGNED TEAM</th>
+<th>PRIORITY</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SR-201</td>
+<td>ABC Manufacturing</td>
+<td>Component Repair</td>
+<td>Repair Team A</td>
+<td>High</td>
+<td><span class="status warning">In Progress</span></td>
+</tr>
+<tr>
+<td>SR-202</td>
+<td>Global Industries</td>
+<td>Technical Support</td>
+<td>Service Team B</td>
+<td>Medium</td>
+<td><span class="status">Resolved</span></td>
+</tr>
+<tr>
+<td>SR-203</td>
+<td>Precision Systems</td>
+<td>Product Inspection</td>
+<td>Repair Team C</td>
+<td>Low</td>
+<td><span class="status warning">Pending</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">Warranty Management</h2>
+<div class="grid">
+<div class="panel">
+<h3>Control Module CM-104</h3>
+<p class="muted">Customer: ABC Manufacturing</p>
+<h2>18 Months</h2>
+<p>Warranty remaining</p>
+<span class="status">Active Warranty</span>
+</div>
+<div class="panel">
+<h3>Power Unit PU-208</h3>
+<p class="muted">Customer: Global Industries</p>
+<h2>6 Months</h2>
+<p>Warranty remaining</p>
+<span class="status warning">Expiring Soon</span>
+</div>
+<div class="panel">
+<h3>Sensor Assembly SA-305</h3>
+<p class="muted">Customer: Precision Systems</p>
+<h2>24 Months</h2>
+<p>Warranty remaining</p>
+<span class="status">Active Warranty</span>
+</div>
+</div>
+
+<h2 class="section-title">Spare Parts Availability</h2>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>PART NAME</th>
+<th>PART NUMBER</th>
+<th>AVAILABLE STOCK</th>
+<th>FACILITY</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control Board</td>
+<td>CB-401</td>
+<td>120 units</td>
+<td>Facility A</td>
+<td><span class="status">Available</span></td>
+</tr>
+<tr>
+<td>Power Connector</td>
+<td>PC-208</td>
+<td>18 units</td>
+<td>Facility B</td>
+<td><span class="status warning">Low Stock</span></td>
+</tr>
+<tr>
+<td>Sensor Kit</td>
+<td>SK-305</td>
+<td>75 units</td>
+<td>Facility C</td>
+<td><span class="status">Available</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>

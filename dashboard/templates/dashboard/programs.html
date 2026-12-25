@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs | FactoryIQ</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #101b31;
+            color: white;
+            position: fixed;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .brand span {
+            color: #46a6ff;
+        }
+
+        .menu-title {
+            color: #8491a8;
+            font-size: 11px;
+            margin: 25px 10px 12px;
+            letter-spacing: 1px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 7px;
+            color: #c5cede;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #263b60;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #778196;
+            font-size: 14px;
+        }
+
+        .button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #e6eaf0;
+        }
+
+        .card p {
+            color: #778196;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e6eaf0;
+            padding: 22px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #dce2eb;
+            border-radius: 6px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #788398;
+            font-size: 12px;
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .on-track {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .attention {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .delayed {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .progress {
+            width: 110px;
+            height: 7px;
+            background: #e8edf5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: #2563eb;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .program-name {
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        @media(max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Factory<span>IQ</span></div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <nav class="nav">
+        <a href="/">▦ Overview</a>
+        <a href="/programs/" class="active">▣ Programs</a>
+        <a href="/#production">⚙ Production</a>
+        <a href="/#quality">✓ Quality & Compliance</a>
+        <a href="/#supply-chain">▤ Supply Chain</a>
+        <a href="/#after-sales">↗ After-Sales</a>
+        <a href="/#documents">▧ Documents</a>
+        <a href="/#analytics">▥ Analytics</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Program Management</h1>
+            <p class="subtitle">
+                Track programs, milestones, delivery progress and project health.
+            </p>
+        </div>
+
+        <button class="button" onclick="alert('New Program feature will be available soon.')">
+            + Create Program
+        </button>
+    </header>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Programs</p>
+            <h2>24</h2>
+        </div>
+
+        <div class="card">
+            <p>On Track</p>
+            <h2>18</h2>
+        </div>
+
+        <div class="card">
+            <p>At Risk</p>
+            <h2>04</h2>
+        </div>
+
+        <div class="card">
+            <p>Delayed</p>
+            <h2>02</h2>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Program Portfolio</h2>
+
+            <div>
+                <input type="text" id="searchInput"
+                       placeholder="Search programs..."
+                       onkeyup="searchPrograms()">
+
+                <select id="statusFilter" onchange="searchPrograms()">
+                    <option value="">All Status</option>
+                    <option value="On Track">On Track</option>
+                    <option value="At Risk">At Risk</option>
+                    <option value="Delayed">Delayed</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="programTable">
+                <thead>
+                    <tr>
+                        <th>PROGRAM ID</th>
+                        <th>PROGRAM NAME</th>
+                        <th>CUSTOMER</th>
+                        <th>MANAGER</th>
+                        <th>PROGRESS</th>
+                        <th>STATUS</th>
+                        <th>TARGET DATE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>PRG-001</td>
+                        <td class="program-name">Alpha Aerospace</td>
+                        <td>Skyline Aviation</td>
+                        <td>John Smith</td>
+                        <td>
+                            <div class="progress"><span style="width:85%"></span></div>
+                            85%
+                        </td>
+                        <td><span class="status on-track">On Track</span></td>
+                        <td>30 Jan 2027</td>
+                    </tr>
+
+                    <tr>
+                        <td>PRG-002</td>
+                        <td class="program-name">Nova Electronics</td>
+                        <td>TechVision Ltd</td>
+                        <td>Sarah Johnson</td>
+                        <td>
+                            <div class="progress"><span style="width:65%"></span></div>
+                            65%
+                        </td>
+                        <td><span class="status attention">At Risk</span></td>
+                        <td>15 Feb 2027</td>
+                    </tr>
+
+                    <tr>
+                        <td>PRG-003</td>
+                        <td class="program-name">Orion Mobility</td>
+                        <td>Global Motors</td>
+                        <td>David Wilson</td>
+                        <td>
+                            <div class="progress"><span style="width:45%"></span></div>
+                            45%
+                        </td>
+                        <td><span class="status delayed">Delayed</span></td>
+                        <td>20 Mar 2027</td>
+                    </tr>
+
+                    <tr>
+                        <td>PRG-004</td>
+                        <td class="program-name">Vertex Defense</td>
+                        <td>Vertex Systems</td>
+                        <td>Michael Brown</td>
+                        <td>
+                            <div class="progress"><span style="width:92%"></span></div>
+                            92%
+                        </td>
+                        <td><span class="status on-track">On Track</span></td>
+                        <td>10 Jan 2027</td>
+                    </tr>
+
+                    <tr>
+                        <td>PRG-005</td>
+                        <td class="program-name">Apex Components</td>
+                        <td>Apex Industries</td>
+                        <td>Emily Davis</td>
+                        <td>
+                            <div class="progress"><span style="width:55%"></span></div>
+                            55%
+                        </td>
+                        <td><span class="status attention">At Risk</span></td>
+                        <td>25 Feb 2027</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    function searchPrograms() {
+        const search = document.getElementById("searchInput").value.toLowerCase();
+        const status = document.getElementById("statusFilter").value;
+        const rows = document.querySelectorAll("#programTable tbody tr");
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            const rowStatus = row.cells[5].innerText.trim();
+
+            const matchesSearch = text.includes(search);
+            const matchesStatus = !status || rowStatus === status;
+
+            row.style.display = matchesSearch && matchesStatus ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

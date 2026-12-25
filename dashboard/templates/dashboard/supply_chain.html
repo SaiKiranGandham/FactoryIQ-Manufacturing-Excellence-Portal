@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactoryIQ | Supply Chain</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 30px;
+        }
+        header h2 { margin: 0 0 6px; }
+        header p { margin: 0; color: #cbd5e1; }
+        nav {
+            background: white;
+            padding: 16px 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        nav a {
+            color: #334155;
+            text-decoration: none;
+            margin-right: 22px;
+            font-weight: bold;
+        }
+        main { padding: 28px; }
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        h1 { margin-bottom: 8px; }
+        .muted { color: #64748b; }
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+        .card, .panel {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .card h2 { font-size: 28px; margin: 12px 0 5px; }
+        .positive { color: #059669; font-size: 13px; }
+        .section-title { margin: 28px 0 14px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th { color: #64748b; font-size: 12px; }
+        .status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        @media (max-width: 600px) {
+            main { padding: 16px; }
+            nav { line-height: 2.2; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>FactoryIQ</h2>
+    <p>Enterprise Operations / Supply Chain Management</p>
+</header>
+
+<nav>
+    <a href="/">Overview</a>
+    <a href="/programs/">Programs</a>
+    <a href="/production/">Production</a>
+    <a href="/quality/">Quality & Compliance</a>
+    <a href="/supply-chain/">Supply Chain</a>
+</nav>
+
+<main>
+    <div class="heading">
+        <div>
+            <h1>Supply Chain Management</h1>
+            <p class="muted">Monitor suppliers, purchase orders, inventory and logistics.</p>
+        </div>
+        <button onclick="alert('Purchase order creation workflow is ready for integration.')">
+            + Create Purchase Order
+        </button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <p class="muted">Active Suppliers</p>
+            <h2>48</h2>
+            <span class="positive">↑ 8% this quarter</span>
+        </div>
+        <div class="card">
+            <p class="muted">Open Purchase Orders</p>
+            <h2>126</h2>
+            <span class="positive">18 awaiting delivery</span>
+        </div>
+        <div class="card">
+            <p class="muted">Inventory Availability</p>
+            <h2>94.5%</h2>
+            <span class="positive">↑ 2.1%</span>
+        </div>
+        <div class="card">
+            <p class="muted">Active Shipments</p>
+            <h2>38</h2>
+            <span class="positive">32 on schedule</span>
+        </div>
+    </div>
+
+    <h2 class="section-title">Purchase Order Tracking</h2>
+    <div class="panel table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>PO NUMBER</th>
+                    <th>SUPPLIER</th>
+                    <th>ORDER DATE</th>
+                    <th>EXPECTED DELIVERY</th>
+                    <th>VALUE</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PO-2026-101</td>
+                    <td>Global Materials Ltd.</td>
+                    <td>10 Dec 2026</td>
+                    <td>22 Dec 2026</td>
+                    <td>₹4,80,000</td>
+                    <td><span class="status">Confirmed</span></td>
+                </tr>
+                <tr>
+                    <td>PO-2026-102</td>
+                    <td>Precision Components</td>
+                    <td>12 Dec 2026</td>
+                    <td>24 Dec 2026</td>
+                    <td>₹2,35,000</td>
+                    <td><span class="status warning">In Transit</span></td>
+                </tr>
+                <tr>
+                    <td>PO-2026-103</td>
+                    <td>Industrial Supply Co.</td>
+                    <td>14 Dec 2026</td>
+                    <td>28 Dec 2026</td>
+                    <td>₹6,20,000</td>
+                    <td><span class="status">Processing</span></td>
+                </tr>
+                <tr>
+                    <td>PO-2026-104</td>
+                    <td>Advanced Metals Pvt Ltd.</td>
+                    <td>15 Dec 2026</td>
+                    <td>30 Dec 2026</td>
+                    <td>₹3,10,000</td>
+                    <td><span class="status warning">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Supplier Performance</h2>
+    <div class="grid">
+        <div class="panel">
+            <h3>Global Materials Ltd.</h3>
+            <h2>98.4%</h2>
+            <p class="muted">On-time delivery rate</p>
+            <span class="status">Excellent</span>
+        </div>
+        <div class="panel">
+            <h3>Precision Components</h3>
+            <h2>94.2%</h2>
+            <p class="muted">On-time delivery rate</p>
+            <span class="status">Good</span>
+        </div>
+        <div class="panel">
+            <h3>Industrial Supply Co.</h3>
+            <h2>87.6%</h2>
+            <p class="muted">On-time delivery rate</p>
+            <span class="status warning">Needs Review</span>
+        </div>
+    </div>
+
+    <h2 class="section-title">Inventory Overview</h2>
+    <div class="panel table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ITEM</th>
+                    <th>PART NUMBER</th>
+                    <th>AVAILABLE STOCK</th>
+                    <th>REORDER LEVEL</th>
+                    <th>FACILITY</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Steel Components</td>
+                    <td>ST-2045</td>
+                    <td>1,250 units</td>
+                    <td>500 units</td>
+                    <td>Facility A</td>
+                    <td><span class="status">Available</span></td>
+                </tr>
+                <tr>
+                    <td>Electronic Modules</td>
+                    <td>EM-1082</td>
+                    <td>180 units</td>
+                    <td>250 units</td>
+                    <td>Facility B</td>
+                    <td><span class="status warning">Low Stock</span></td>
+                </tr>
+                <tr>
+                    <td>Assembly Parts</td>
+                    <td>AP-3091</td>
+                    <td>850 units</td>
+                    <td>300 units</td>
+                    <td>Facility C</td>
+                    <td><span class="status">Available</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Logistics & Shipments</h2>
+    <div class="grid">
+        <div class="panel">
+            <h3>Shipment SH-501</h3>
+            <p>Facility A → Hyderabad Distribution Center</p>
+            <p><strong>Expected:</strong> 20 December 2026</p>
+            <span class="status">On Schedule</span>
+        </div>
+        <div class="panel">
+            <h3>Shipment SH-502</h3>
+            <p>Facility B → Bengaluru Distribution Center</p>
+            <p><strong>Expected:</strong> 21 December 2026</p>
+            <span class="status warning">In Transit</span>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

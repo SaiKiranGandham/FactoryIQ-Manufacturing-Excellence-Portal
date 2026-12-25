@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Monitoring | FactoryIQ</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #101b31;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .brand span {
+            color: #46a6ff;
+        }
+
+        .menu-title {
+            color: #8491a8;
+            font-size: 11px;
+            margin: 25px 10px 12px;
+            letter-spacing: 1px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 7px;
+            color: #c5cede;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #263b60;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #778196;
+            font-size: 14px;
+        }
+
+        .button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card, .section {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #e6eaf0;
+        }
+
+        .card p {
+            color: #778196;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .facilities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .facility {
+            padding: 20px;
+            border: 1px solid #e6eaf0;
+            border-radius: 9px;
+        }
+
+        .facility h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .facility strong {
+            font-size: 24px;
+        }
+
+        .facility p {
+            color: #778196;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .progress {
+            height: 8px;
+            background: #e8edf5;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #788398;
+            background: #f8fafc;
+            font-size: 12px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .running {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .maintenance {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .stopped {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        @media(max-width: 950px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facilities {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Factory<span>IQ</span></div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <nav class="nav">
+        <a href="/">▦ Overview</a>
+        <a href="/programs/">▣ Programs</a>
+        <a href="/production/" class="active">⚙ Production</a>
+        <a href="/#quality">✓ Quality & Compliance</a>
+        <a href="/#supply-chain">▤ Supply Chain</a>
+        <a href="/#after-sales">↗ After-Sales</a>
+        <a href="/#documents">▧ Documents</a>
+        <a href="/#analytics">▥ Analytics</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Production Monitoring</h1>
+            <p class="subtitle">
+                Monitor manufacturing output, facility performance, WIP and production efficiency.
+            </p>
+        </div>
+
+        <button class="button" onclick="alert('Production report feature coming soon.')">
+            Export Report
+        </button>
+    </header>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Production Output</p>
+            <h2>18,420</h2>
+            <p>Units this month</p>
+        </div>
+
+        <div class="card">
+            <p>Work in Progress</p>
+            <h2>2,840</h2>
+            <p>Active units</p>
+        </div>
+
+        <div class="card">
+            <p>First Pass Yield</p>
+            <h2>98.2%</h2>
+            <p>↑ 1.2% this month</p>
+        </div>
+
+        <div class="card">
+            <p>Production Efficiency</p>
+            <h2>94.6%</h2>
+            <p>Across all facilities</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Facility Performance</h2>
+
+        <div class="facilities">
+
+            <div class="facility">
+                <h3>Facility A</h3>
+                <strong>8,420</strong>
+                <p>Production units</p>
+                <div class="progress">
+                    <span style="width:85%"></span>
+                </div>
+                <p>Capacity utilization: 85%</p>
+            </div>
+
+            <div class="facility">
+                <h3>Facility B</h3>
+                <strong>6,100</strong>
+                <p>Production units</p>
+                <div class="progress">
+                    <span style="width:72%"></span>
+                </div>
+                <p>Capacity utilization: 72%</p>
+            </div>
+
+            <div class="facility">
+                <h3>Facility C</h3>
+                <strong>3,900</strong>
+                <p>Production units</p>
+                <div class="progress">
+                    <span style="width:64%"></span>
+                </div>
+                <p>Capacity utilization: 64%</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Production Work Orders</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>WORK ORDER</th>
+                        <th>PRODUCT</th>
+                        <th>FACILITY</th>
+                        <th>PLANNED QTY</th>
+                        <th>COMPLETED</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>WO-1001</td>
+                        <td>Aerospace Component</td>
+                        <td>Facility A</td>
+                        <td>5,000</td>
+                        <td>4,200</td>
+                        <td><span class="status running">Running</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>WO-1002</td>
+                        <td>Electronic Module</td>
+                        <td>Facility B</td>
+                        <td>4,000</td>
+                        <td>3,100</td>
+                        <td><span class="status running">Running</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>WO-1003</td>
+                        <td>Engine Assembly</td>
+                        <td>Facility C</td>
+                        <td>2,500</td>
+                        <td>1,200</td>
+                        <td><span class="status maintenance">Maintenance</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>WO-1004</td>
+                        <td>Precision Parts</td>
+                        <td>Facility A</td>
+                        <td>3,000</td>
+                        <td>0</td>
+                        <td><span class="status stopped">Stopped</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
